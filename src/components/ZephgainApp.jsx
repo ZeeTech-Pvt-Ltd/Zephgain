@@ -113,7 +113,6 @@ export default function ZephgainApp() {
                 alt="Why Zephgain has no mobile app - one browser address to secure"
                 width="1254"
                 height="1254"
-                loading="lazy"
               />
             </div>
             <div className="zapp-why-copy">
@@ -158,7 +157,6 @@ export default function ZephgainApp() {
                 alt="How to spot a fake Zephgain app on your phone"
                 width="1305"
                 height="1206"
-                loading="lazy"
               />
             </div>
           </div>

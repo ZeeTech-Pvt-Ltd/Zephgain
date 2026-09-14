@@ -210,7 +210,7 @@ body.menu-open { overflow: hidden; }
   box-shadow: var(--shadow-lg);
   border: 1px solid rgba(228,234,243,.8);
 }
-.reg-card h3 { text-align: center; font-size: 23px; font-weight: 800; }
+.reg-card h2 { text-align: center; font-size: 23px; font-weight: 800; }
 .reg-card .sub { text-align: center; color: var(--muted); font-size: 13.5px; margin: 6px 0 20px; }
 .field { display: grid; gap: 7px; margin-bottom: 14px; }
 .field label { font-size: 13.5px; font-weight: 600; color: #33404F; }
@@ -617,7 +617,7 @@ body.menu-open { overflow: hidden; }
 .footer-top { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 40px; padding-bottom: 40px; }
 .footer-brand .logo-text { color: #fff; }
 .footer-brand p { font-size: 14px; margin-top: 14px; max-width: 320px; color: #93A0B8; }
-.footer h4 { color: #fff; font-size: 15px; margin-bottom: 16px; font-weight: 700; }
+.footer h3 { color: #fff; font-size: 15px; margin-bottom: 16px; font-weight: 700; }
 .footer ul li { margin-bottom: 10px; }
 .footer ul a { font-size: 14.5px; color: #C6D0E2; }
 .footer-social { display: flex; gap: 10px; margin-top: 20px; }
@@ -994,6 +994,8 @@ html.js .reveal[data-revealed] { opacity: 1; transform: none; }
   .terms-block { grid-template-columns: 1fr; gap: 10px; padding: 20px 18px; }
 }
 
+.zapp-why { grid-template-columns: 1fr 1.1fr; }
+.zapp-split { grid-template-columns: 1.2fr 1fr; }
 /* ---------- Responsive ---------- */
 @media (max-width: 1024px) {
   .nav { display: none; }
@@ -1013,6 +1015,10 @@ html.js .reveal[data-revealed] { opacity: 1; transform: none; }
   .about-security { grid-template-columns: repeat(2, 1fr); }
   .about-chip.one { left: 8px; }
   .about-chip.two { right: 8px; }
+}
+@media (max-width: 900px) {
+  .zapp-why { grid-template-columns: 1fr; gap: 32px; }
+  .zapp-split { grid-template-columns: 1fr; gap: 32px; }
 }
 @media (max-width: 640px) {
   .section { padding: 56px 0; }
@@ -1099,7 +1105,7 @@ html.js .reveal[data-revealed] { opacity: 1; transform: none; }
 
 /* zephgain-app page - prose, note, and warning panel */
 .zapp-why-sec { background: linear-gradient(160deg, var(--primary-lighter) 0%, #fff 75%); }
-.zapp-why { display: grid; grid-template-columns: 1fr 1.1fr; gap: 56px; align-items: center; }
+.zapp-why { display: grid; gap: 56px; align-items: center; }
 .zapp-why-media img { width: 100%; max-width: 380px; height: auto; margin-inline: auto; }
 .zapp-why-copy { display: grid; gap: 16px; align-content: center; }
 .zapp-why-copy .eyebrow { justify-self: start; }
@@ -1115,7 +1121,7 @@ html.js .reveal[data-revealed] { opacity: 1; transform: none; }
   pointer-events: none;
 }
 .zapp-hero .container { position: relative; z-index: 1; }
-.zapp-split { display: grid; grid-template-columns: 1.2fr 1fr; gap: 56px; align-items: center; }
+.zapp-split { display: grid; gap: 56px; align-items: center; }
 .zapp-split-content { display: grid; gap: 20px; }
 .zapp-split-content .eyebrow { justify-self: start; }
 .zapp-split-content .warn-timeline { margin: 4px 0 0; max-width: none; }

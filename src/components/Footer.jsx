@@ -39,7 +39,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4>Company</h4>
+            <h3>Company</h3>
             <ul>
               {footer.company.map((l) => (
                 <li key={l.label}><a href={l.href} data-scroll={l.scroll || undefined}>{l.label}</a></li>
@@ -48,7 +48,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4>Legal</h4>
+            <h3>Legal</h3>
             <ul>
               {footer.legal.map((l) => (
                 <li key={l.label}><a href={l.href} data-scroll={l.scroll || undefined}>{l.label}</a></li>
