@@ -342,13 +342,10 @@ body.menu-open { overflow: hidden; }
 
 /* ---------- What is Zephgain ---------- */
 .whatis { background: var(--white); }
-.whatis .whatis-copy {
-  max-width: 940px; margin-inline: auto;
-  text-align: center;
-}
+.whatis-inner { display: grid; grid-template-columns: 1fr 1.1fr; gap: 56px; align-items: center; }
+.whatis .whatis-copy { text-align: left; }
 .whatis .whatis-copy h2 { margin-bottom: 18px; }
 .whatis .whatis-copy p {
-  max-width: 800px; margin-inline: auto;
   color: var(--muted); font-size: clamp(16px, 1.6vw, 18px);
   line-height: 1.7;
 }
@@ -768,42 +765,42 @@ html.js .reveal[data-revealed] { opacity: 1; transform: none; }
 .about-chip.two { bottom: 26px; right: -45px; }
 
 /* Trading visual (About hero) - original SVG/CSS dashboard in brand colours */
-.about-visual .tv-card {
+.tv-card {
   position: relative; width: 100%; border-radius: 22px; border: 1px solid var(--line);
   background: #fff; box-shadow: var(--shadow-lg); padding: 20px 22px 18px;
 }
-.about-visual .tv-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-.about-visual .tv-brand { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; color: var(--ink); letter-spacing: .02em; }
-.about-visual .tv-brand::before { content: ''; width: 9px; height: 9px; border-radius: 50%; background: var(--grad); }
-.about-visual .tv-live { display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 700; color: var(--green); }
-.about-visual .tv-live .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); animation: pulse 1.6s infinite; }
-.about-visual .tv-body { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 18px; }
-.about-visual .tv-label { font-size: 12.5px; font-weight: 600; color: var(--muted); }
-.about-visual .tv-bal { font-size: 31px; font-weight: 800; color: var(--ink); letter-spacing: -.01em; line-height: 1.1; }
-.about-visual .tv-pct { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; color: var(--green); background: rgba(86, 134, 62, .12); border-radius: 999px; padding: 7px 12px; margin-bottom: 2px; }
-.about-visual .tv-chart { position: relative; margin-top: 14px; }
-.about-visual .tv-chart svg { width: 100%; height: auto; display: block; }
-.about-visual .tv-path { fill: none; stroke: var(--primary-light); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 900; stroke-dashoffset: 900; animation: tvDraw 1.8s .3s ease forwards; }
-.about-visual .tv-target { fill: none; stroke: var(--green); stroke-width: 2; stroke-dasharray: 4 5; opacity: .75; }
-.about-visual .tv-dot { fill: var(--primary-light); animation: pulse 1.6s infinite; }
-.about-visual .tv-halo { fill: none; stroke: var(--primary-light); stroke-width: 2; opacity: .45; transform-box: fill-box; transform-origin: center; animation: tvRing 1.8s ease-out infinite; }
-.about-visual .tv-coin {
+.tv-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.tv-brand { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; color: var(--ink); letter-spacing: .02em; }
+.tv-brand::before { content: ''; width: 9px; height: 9px; border-radius: 50%; background: var(--grad); }
+.tv-live { display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 700; color: var(--green); }
+.tv-live .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); animation: pulse 1.6s infinite; }
+.tv-body { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 18px; }
+.tv-label { font-size: 12.5px; font-weight: 600; color: var(--muted); }
+.tv-bal { font-size: 31px; font-weight: 800; color: var(--ink); letter-spacing: -.01em; line-height: 1.1; }
+.tv-pct { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; color: var(--green); background: rgba(86, 134, 62, .12); border-radius: 999px; padding: 7px 12px; margin-bottom: 2px; }
+.tv-chart { position: relative; margin-top: 14px; }
+.tv-chart svg { width: 100%; height: auto; display: block; }
+.tv-path { fill: none; stroke: var(--primary-light); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 900; stroke-dashoffset: 900; animation: tvDraw 1.8s .3s ease forwards; }
+.tv-target { fill: none; stroke: var(--green); stroke-width: 2; stroke-dasharray: 4 5; opacity: .75; }
+.tv-dot { fill: var(--primary-light); animation: pulse 1.6s infinite; }
+.tv-halo { fill: none; stroke: var(--primary-light); stroke-width: 2; opacity: .45; transform-box: fill-box; transform-origin: center; animation: tvRing 1.8s ease-out infinite; }
+.tv-coin {
   position: absolute; top: -14px; right: -12px; width: 54px; height: 54px; border-radius: 50%;
   background: radial-gradient(circle at 32% 28%, #7FB0FF, var(--primary-light) 38%, var(--primary) 72%, var(--primary-dark));
   box-shadow: 0 12px 22px rgba(23, 91, 221, .38), inset 0 -4px 10px rgba(8, 38, 102, .35), inset 0 3px 6px rgba(255, 255, 255, .5);
   display: grid; place-items: center; color: #fff; font-weight: 800; font-size: 22px;
   animation: coinFloat 4s ease-in-out infinite;
 }
-.about-visual .tv-candles { display: flex; gap: 6px; margin-top: 14px; padding: 12px 14px; background: var(--primary-lightest); border: 1px solid var(--line); border-radius: 14px; }
-.about-visual .tv-candle { position: relative; flex: 1 1 0; min-width: 4px; height: 62px; }
-.about-visual .tv-candle i { position: absolute; left: 50%; transform: translateX(-50%); border-radius: 3px; }
-.about-visual .tv-candle .b { width: 68%; }
-.about-visual .tv-candle .w { width: 2px; }
-.about-visual .tv-up .b, .about-visual .tv-up .w { background: linear-gradient(180deg, #7FAE66, var(--green)); }
-.about-visual .tv-dn .b, .about-visual .tv-dn .w { background: #D0656B; }
-.about-visual .tv-foot { display: flex; gap: 8px 22px; flex-wrap: wrap; margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--line); }
-.about-visual .tv-stat { font-size: 12px; font-weight: 600; color: var(--muted); }
-.about-visual .tv-stat b { color: var(--ink); font-weight: 700; }
+.tv-candles { display: flex; gap: 6px; margin-top: 14px; padding: 12px 14px; background: var(--primary-lightest); border: 1px solid var(--line); border-radius: 14px; }
+.tv-candle { position: relative; flex: 1 1 0; min-width: 4px; height: 62px; }
+.tv-candle i { position: absolute; left: 50%; transform: translateX(-50%); border-radius: 3px; }
+.tv-candle .b { width: 68%; }
+.tv-candle .w { width: 2px; }
+.tv-up .b, .tv-up .w { background: linear-gradient(180deg, #7FAE66, var(--green)); }
+.tv-dn .b, .tv-dn .w { background: #D0656B; }
+.tv-foot { display: flex; gap: 8px 22px; flex-wrap: wrap; margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--line); }
+.tv-stat { font-size: 12px; font-weight: 600; color: var(--muted); }
+.tv-stat b { color: var(--ink); font-weight: 700; }
 
 .about-stats { padding: 0 0 72px; }
 .about-stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
@@ -1019,6 +1016,7 @@ html.js .reveal[data-revealed] { opacity: 1; transform: none; }
 @media (max-width: 900px) {
   .zapp-why { grid-template-columns: 1fr; gap: 32px; }
   .zapp-split { grid-template-columns: 1fr; gap: 32px; }
+  .whatis-inner { grid-template-columns: 1fr; gap: 36px; }
 }
 @media (max-width: 640px) {
   .section { padding: 56px 0; }
@@ -1043,8 +1041,8 @@ html.js .reveal[data-revealed] { opacity: 1; transform: none; }
   .about-chip .ico { width: 26px; height: 26px; }
   .about-chip.one { top: 10px; left: 8px; }
   .about-chip.two { bottom: 14px; right: 8px; }
-  .about-visual .tv-bal { font-size: 26px; }
-  .about-visual .tv-coin { width: 46px; height: 46px; font-size: 19px; }
+  .tv-bal { font-size: 26px; }
+  .tv-coin { width: 46px; height: 46px; font-size: 19px; }
 }
 /* Very small phones: the phone field and the 2-column name fields carry
    intrinsic min-widths that force the form card wider than the 320-360px
