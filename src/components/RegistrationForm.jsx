@@ -142,7 +142,6 @@ export default function RegistrationForm() {
           }}
           onBlur={handleBlur}
           invalid={errors.phone}
-          placeholder="0412 345 678"
           id="phone"
           name="phone"
           autoComplete="tel"

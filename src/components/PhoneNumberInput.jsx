@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { countries } from '../data/countries.js'
+import { getPhonePlaceholder } from '../data/phonePlaceholders.js'
+import { useDetectedCountry } from '../lib/detectCountry.js'
 
 // ISO code -> real flag image (flagcdn.com) - same 20×15 flags as the reference.
 // (Emoji flags don't render on Windows - they show as letters like "AU".)
@@ -23,7 +25,12 @@ export default function PhoneNumberInput({
   const [q, setQ] = useState('')
   const rootRef = useRef(null)
   const searchRef = useRef(null)
+  const pickedRef = useRef(false)
   const sel = countries.find((c) => c[0] === country) ?? countries[0]
+
+  // Silent IP-based pre-selection. If the visitor has already chosen a
+  // country, a late detection response is ignored.
+  useDetectedCountry(onCountryChange, pickedRef)
 
   useEffect(() => {
     if (!open) return
@@ -59,6 +66,7 @@ export default function PhoneNumberInput({
   )
 
   const select = (c) => {
+    pickedRef.current = true
     onCountryChange(c[0])
     setOpen(false)
     setQ('')
@@ -91,7 +99,7 @@ export default function PhoneNumberInput({
         id={id}
         name={name}
         value={value}
-        placeholder={placeholder}
+        placeholder={placeholder ?? getPhonePlaceholder(country)}
         autoComplete={autoComplete}
         onChange={(e) => onValueChange(e.target.value)}
         onBlur={onBlur}

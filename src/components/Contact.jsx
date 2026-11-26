@@ -124,7 +124,6 @@ export default function Contact() {
                     onCountryChange={setCountry}
                     value={phone}
                     onValueChange={setPhone}
-                    placeholder="0400 000 000"
                     autoComplete="tel"
                   />
                 </div>
