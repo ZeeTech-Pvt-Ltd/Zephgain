@@ -41,14 +41,12 @@ export const steps = [
     icon: 'user',
     title: 'Create Your Account',
     text: 'Getting started only takes a few minutes. Enter your name, email, and phone number, and your account is ready - protected by two-factor authentication from the moment it is created.',
-    cta: 'Start now',
   },
   {
     no: 'STEP 2',
     icon: 'wallet',
     title: 'Deposit Funds',
     text: 'Begin with as little as AU$250. We support credit and debit cards, bank transfers, and leading e-wallets, and deposits reach your account within minutes - no waiting around, no hidden charges.',
-    cta: 'Deposit now',
     green: true,
   },
   {
@@ -56,7 +54,6 @@ export const steps = [
     icon: 'chart',
     title: 'Start Trading',
     text: 'Let the AI trade fully automatically, or take the manual route - the decision is yours. The platform watches the markets 24/7, places trades on your behalf when automated mode is on, and keeps your balance up to date in real time.',
-    cta: 'Get started',
   },
 ]
 

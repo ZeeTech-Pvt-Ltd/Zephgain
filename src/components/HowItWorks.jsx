@@ -1,4 +1,4 @@
-import { Icon, Check, ArrowRight } from './icons.jsx'
+import { Icon, Check } from './icons.jsx'
 import { steps, trustStrip } from '../data/content.js'
 
 export default function HowItWorks() {
@@ -20,9 +20,6 @@ export default function HowItWorks() {
               </div>
               <h3>{step.title}</h3>
               <p>{step.text}</p>
-              <a className="btn-link" href="/" data-scroll="#register">
-                {step.cta} <ArrowRight size={16} />
-              </a>
             </article>
           ))}
         </div>
