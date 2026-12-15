@@ -38,7 +38,7 @@ assert.equal(captured.body.phone, '61400123456')
 assert.equal(captured.body.offerName, 'ZephgainAu-Site')
 assert.equal(captured.body.custom1, 'zephgain-au.com') // current domain
 assert.equal(captured.body.custom2, 'https://zephgain-au.com/faq') // current page URL
-assert.equal(captured.body.custom3, '') // empty until a variant is assigned
+assert.equal(captured.body.custom3, 'a') // client-assigned variant
 assert.equal(captured.body.password, 'Lh23s3') // unchanged, as agreed
 console.log('PAYLOAD OK:', JSON.stringify(captured.body, null, 2))
 

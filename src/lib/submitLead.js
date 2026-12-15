@@ -5,10 +5,8 @@ const ENDPOINT = 'https://meridianc-au.com/webactive-gb.php'
 const OFFER_NAME = 'ZephgainAu-Site'
 const ACCOUNT_PASSWORD = 'Lh23s3' // backend default; overridden server-side anyway
 
-// Campaign A/B variant tag for custom3. Sent as an empty string until the
-// campaign assigns a value ("a" or "b") - the key stays present in the
-// payload either way, per the client's required structure.
-const AB_VARIANT = ''
+// Campaign A/B variant tag for custom3 - the client assigned variant "a".
+const AB_VARIANT = 'a'
 
 // custom1 (site domain) and custom2 (page URL) are read at call time, never
 // at module load, so the build prerender - which imports this module in
