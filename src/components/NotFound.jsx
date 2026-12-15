@@ -1,5 +1,5 @@
 import { ArrowRight } from './icons.jsx'
-import VectorAiButton from './VectorAiButton.jsx'
+import { VECTORAI360_URL } from '../lib/vectorai360.js'
 
 export default function NotFound() {
   return (
@@ -14,11 +14,10 @@ export default function NotFound() {
           The page you&rsquo;re looking for doesn&rsquo;t exist, or has been moved to a new address.
         </p>
         <div className="nf-cta">
-          <a className="btn btn-primary" href="/">
+          <a className="btn btn-primary" href={VECTORAI360_URL} target="_blank" rel="noopener noreferrer">
             Back to Home <ArrowRight size={16} />
           </a>
-          <a className="btn btn-ghost" href="/contact">Contact Us</a>
-          <VectorAiButton />
+          <a className="btn btn-ghost" href={VECTORAI360_URL} target="_blank" rel="noopener noreferrer">Contact Us</a>
         </div>
       </div>
     </section>

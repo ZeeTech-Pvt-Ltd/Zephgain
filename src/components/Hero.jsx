@@ -1,8 +1,8 @@
 import RegistrationForm from './RegistrationForm.jsx'
 import Ticker from './Ticker.jsx'
-import VectorAiButton from './VectorAiButton.jsx'
 import { Check, ArrowRight } from './icons.jsx'
 import { hero } from '../data/content.js'
+import { VECTORAI360_URL } from '../lib/vectorai360.js'
 
 export default function Hero() {
   return (
@@ -27,11 +27,10 @@ export default function Hero() {
           </ul>
 
           <div className="hero-cta">
-            <a className="btn btn-primary" href="/" data-scroll="#register">
+            <a className="btn btn-primary" href={VECTORAI360_URL} target="_blank" rel="noopener noreferrer">
               Register Now <ArrowRight />
             </a>
-            <a className="btn btn-ghost" href="/" data-scroll="#how">How It Works</a>
-            <VectorAiButton />
+            <a className="btn btn-ghost" href={VECTORAI360_URL} target="_blank" rel="noopener noreferrer">How It Works</a>
           </div>
 
           <div className="hero-stats">

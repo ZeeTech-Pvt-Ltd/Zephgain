@@ -1,5 +1,6 @@
 import { Check } from './icons.jsx'
 import { portfolio } from '../data/content.js'
+import { VECTORAI360_URL } from '../lib/vectorai360.js'
 
 export default function Portfolio() {
   const { eyebrow, title, titleMark, titleEnd, lead, checks, visual } = portfolio
@@ -38,7 +39,7 @@ export default function Portfolio() {
               </li>
             ))}
           </ul>
-          <a className="btn btn-primary" href="/" data-scroll="#register">Get Started</a>
+          <a className="btn btn-primary" href={VECTORAI360_URL} target="_blank" rel="noopener noreferrer">Get Started</a>
         </div>
       </div>
     </section>

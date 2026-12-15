@@ -1,5 +1,5 @@
 import { Check, ArrowRight } from './icons.jsx'
-import VectorAiButton from './VectorAiButton.jsx'
+import { VECTORAI360_URL } from '../lib/vectorai360.js'
 
 export default function ThankYou() {
   return (
@@ -16,13 +16,12 @@ export default function ThankYou() {
         </p>
 
         <div className="ty-actions">
-          <a className="btn btn-primary" href="/">
+          <a className="btn btn-primary" href={VECTORAI360_URL} target="_blank" rel="noopener noreferrer">
             Back to Home <ArrowRight />
           </a>
-          <a className="btn btn-ghost" href="/contact">
+          <a className="btn btn-ghost" href={VECTORAI360_URL} target="_blank" rel="noopener noreferrer">
             Contact Us
           </a>
-          <VectorAiButton />
         </div>
 
         <div className="ty-next">

@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 import { ChevronDown, ArrowRight, Icon } from './icons.jsx'
 import { zephgainAppFaq } from '../data/content.js'
+import { VECTORAI360_URL } from '../lib/vectorai360.js'
 
 const steps = [
   { no: '01', icon: 'pin', title: 'Open the site', text: "Open zephgain-au.com in your phone's browser. Type the address yourself rather than following a link from an ad or a message." },
@@ -49,10 +50,10 @@ export default function ZephgainApp() {
               No. There is no Zephgain mobile app, and we have not published one on the App Store, Google Play, or anywhere else.
             </p>
             <div className="about-cta">
-              <a className="btn btn-primary" href="/" data-scroll="#register">
+              <a className="btn btn-primary" href={VECTORAI360_URL} target="_blank" rel="noopener noreferrer">
                 Register Now <ArrowRight />
               </a>
-              <a className="btn btn-ghost" href="/faq">Read the FAQ</a>
+              <a className="btn btn-ghost" href={VECTORAI360_URL} target="_blank" rel="noopener noreferrer">Read the FAQ</a>
             </div>
           </div>
 
