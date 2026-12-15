@@ -1,5 +1,6 @@
 import RegistrationForm from './RegistrationForm.jsx'
 import Ticker from './Ticker.jsx'
+import VectorAiButton from './VectorAiButton.jsx'
 import { Check, ArrowRight } from './icons.jsx'
 import { hero } from '../data/content.js'
 
@@ -30,6 +31,7 @@ export default function Hero() {
               Register Now <ArrowRight />
             </a>
             <a className="btn btn-ghost" href="/" data-scroll="#how">How It Works</a>
+            <VectorAiButton />
           </div>
 
           <div className="hero-stats">

@@ -544,6 +544,7 @@ body.menu-open { overflow: hidden; }
 .cta-banner h2 { color: #fff; font-size: clamp(26px, 3.2vw, 38px); }
 .cta-banner p { color: rgba(255,255,255,.82); max-width: 560px; margin-top: 10px; font-size: 16px; }
 .cta-banner .btn { position: relative; z-index: 1; }
+.cta-banner-actions { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 12px; }
 .cta-banner .eyebrow { background: rgba(255,255,255,.16); color: #fff; border-color: rgba(255,255,255,.28); box-shadow: none; }
 
 /* ---------- Portfolio duo ---------- */

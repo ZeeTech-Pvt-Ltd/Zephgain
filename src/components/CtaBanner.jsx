@@ -1,4 +1,5 @@
 import { ArrowRight } from './icons.jsx'
+import VectorAiButton from './VectorAiButton.jsx'
 
 export default function CtaBanner({ eyebrow, title, text, cta }) {
   return (
@@ -10,9 +11,12 @@ export default function CtaBanner({ eyebrow, title, text, cta }) {
             <h2>{title}</h2>
             <p>{text}</p>
           </div>
-          <a className="btn btn-light" href="/" data-scroll="#register">
-            {cta} <ArrowRight />
-          </a>
+          <div className="cta-banner-actions">
+            <a className="btn btn-light" href="/" data-scroll="#register">
+              {cta} <ArrowRight />
+            </a>
+            <VectorAiButton />
+          </div>
         </div>
       </div>
     </section>

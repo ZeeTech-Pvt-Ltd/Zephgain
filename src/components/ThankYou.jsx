@@ -1,4 +1,5 @@
 import { Check, ArrowRight } from './icons.jsx'
+import VectorAiButton from './VectorAiButton.jsx'
 
 export default function ThankYou() {
   return (
@@ -21,6 +22,7 @@ export default function ThankYou() {
           <a className="btn btn-ghost" href="/contact">
             Contact Us
           </a>
+          <VectorAiButton />
         </div>
 
         <div className="ty-next">

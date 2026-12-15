@@ -1,4 +1,5 @@
 import { ArrowRight } from './icons.jsx'
+import VectorAiButton from './VectorAiButton.jsx'
 
 export default function NotFound() {
   return (
@@ -17,6 +18,7 @@ export default function NotFound() {
             Back to Home <ArrowRight size={16} />
           </a>
           <a className="btn btn-ghost" href="/contact">Contact Us</a>
+          <VectorAiButton />
         </div>
       </div>
     </section>

@@ -91,9 +91,11 @@ async function main() {
     f.dispatchEvent(new Event('submit', { cancelable: true, bubbles: true }))
     await new Promise((r) => setTimeout(r, 300))
     const errs = [...document.querySelectorAll('.field.error')].map((el) => el.querySelector('label')?.textContent)
-    const phoneSel = document.querySelector('.country-select')
-    // change country code to India, ensure hidden field updates
-    phoneSel.value = 'IN'; phoneSel.dispatchEvent(new Event('change', { bubbles: true }))
+    // change country code to India through the picker UI, ensure hidden field updates
+    document.querySelector('.pn-country').click()
+    await new Promise((r) => setTimeout(r, 200))
+    const inOpt = [...document.querySelectorAll('.cp-list li')].find((li) => li.querySelector('.cp-name')?.textContent === 'India')
+    if (inOpt) inOpt.click()
     await new Promise((r) => setTimeout(r, 100))
     const hiddenCountry = document.querySelector('input[name="country"]').value
     return { errorLabels: errs, hiddenCountry }
