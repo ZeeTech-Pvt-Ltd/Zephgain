@@ -1,8 +1,9 @@
-// Headless check that every CTA button on the site points to vectorai360.com:
-// all `a.btn` anchors (header, hero, banners, thank-you, 404, about,
-// portfolio, zephgain-app) must carry the campaign href + target=_blank, no
-// leftover "VectorAI360" label text anywhere, no console errors, and no
-// horizontal overflow at 375px.
+// Headless check of the VectorAI360 revert:
+// - Homepage keeps EXACTLY ONE CTA pointing to vectorai360.com: the hero
+//   "Register Now" primary button (opens in a new tab).
+// - Every other button on home and all other pages is restored to its
+//   original internal destination (data-scroll / internal hrefs).
+// - Lead form submits remain untouched, no overflow at 375px.
 // Run against the dev server: npm run dev -- --port 5174
 import { spawn } from 'node:child_process'
 import { mkdirSync } from 'node:fs'
@@ -67,45 +68,48 @@ async function main() {
     summary[label] = ok ? 'PASS' : `FAIL: ${JSON.stringify(v)}`
   }
 
-  // All `a.btn` anchors must point at the campaign URL; submit buttons are
-  // `<button>` elements and are deliberately excluded (lead flow stays live).
-  const allBtns = `(() => { const bs = [...document.querySelectorAll('a.btn')]; return bs.length > 0 && bs.every(b => b.href === '${VAI}' && b.target === '_blank' && b.rel.includes('noopener')) })()`
-  const noLeftoverLabel = `(() => !document.body.textContent.includes('VectorAI360'))()`
+  const isVai = `b.href.startsWith('${VAI}')`
+  const vaiButtons = `[...document.querySelectorAll('a.btn')].filter(b => ${isVai})`
+  const zeroVai = `(() => ${vaiButtons}.length === 0)()`
+  const allInternal = `(() => [...document.querySelectorAll('a.btn')].every(b => !${isVai}))()`
 
   // ---------- home (desktop 1440) ----------
   await nav('/')
-  await check('home-all-buttons-to-vai', allBtns)
-  await check('home-button-count', `(() => document.querySelectorAll('a.btn').length === 6)()`) // header 1 + hero 2 + portfolio 1 + banners 2
-  await check('home-no-vectorai360-label', noLeftoverLabel)
+  await check('home-exactly-one-vai-button', `(() => ${vaiButtons}.length === 1)()`)
+  await check('the-one-is-hero-register-now', `(() => { const b = ${vaiButtons}[0]; return !!b && b.textContent.includes('Register Now') && b.classList.contains('btn-primary') && b.target === '_blank' && b.rel.includes('noopener') })()`)
+  await check('home-other-buttons-internal', `(() => { const bs = [...document.querySelectorAll('a.btn')].filter(b => !${isVai}); return bs.length === 5 && bs.every(b => b.getAttribute('href').startsWith('/')) })()`)
+  await check('header-signup-scrolls-to-form', `(() => { const b = [...document.querySelectorAll('.header-actions a')].find(a => a.textContent.trim() === 'Sign Up'); return !!b && b.getAttribute('href') === '/' && b.getAttribute('data-scroll') === '#register' })()`)
+  await check('hero-how-it-works-scrolls', `(() => { const b = [...document.querySelectorAll('.hero-cta a')].find(a => a.textContent.includes('How It Works')); return !!b && b.getAttribute('data-scroll') === '#how' })()`)
   await check('no-horizontal-overflow', `(() => document.documentElement.scrollWidth <= window.innerWidth)()`)
-  await check('header-no-overlap', `(() => { const g = (s) => { const r = document.querySelector(s).getBoundingClientRect(); return { l: r.left, r: r.right } }; const nav = g('.nav'), act = g('.header-actions'); return nav.l >= 0 && nav.r <= act.l + 1 })()`)
-  await check('header-button-visible', `(() => { const b = document.querySelector('.header-actions a.btn'); return !!b && getComputedStyle(b).display !== 'none' })()`)
   const shot = await send('Page.captureScreenshot', { format: 'png' })
   mkdirSync('.verify', { recursive: true })
   const { writeFileSync } = await import('node:fs')
   writeFileSync('.verify/vector-home-desktop.png', Buffer.from(shot.result.data, 'base64'))
 
-  // ---------- other pages ----------
+  // ---------- other pages: zero campaign buttons ----------
   await nav('/about')
-  await check('about-all-buttons-to-vai', allBtns)
+  await check('about-zero-vai', zeroVai)
+  await check('about-all-internal', allInternal)
   await nav('/contact')
-  await check('contact-all-buttons-to-vai', allBtns)
+  await check('contact-zero-vai', zeroVai)
   await nav('/thank-you')
-  await check('thankyou-all-buttons-to-vai', allBtns)
+  await check('thankyou-zero-vai', zeroVai)
+  await check('thankyou-buttons-restored', `(() => { const bs = [...document.querySelectorAll('.ty-actions a')]; return bs.length === 2 && bs[0].getAttribute('href') === '/' && bs[1].getAttribute('href') === '/contact' })()`)
   await nav('/nope-404')
-  await check('404-all-buttons-to-vai', allBtns)
+  await check('404-zero-vai', zeroVai)
+  await check('404-buttons-restored', `(() => { const bs = [...document.querySelectorAll('.nf-cta a')]; return bs.length === 2 && bs[0].getAttribute('href') === '/' && bs[1].getAttribute('href') === '/contact' })()`)
   await nav('/zephgain-app')
-  await check('zapp-all-buttons-to-vai', allBtns)
+  await check('zapp-zero-vai', zeroVai)
 
   // ---------- mobile 375 ----------
   await nav('/')
   await send('Emulation.setDeviceMetricsOverride', { width: 375, height: 812, deviceScaleFactor: 2, mobile: true })
   await wait(800)
   await check('mobile-no-overflow', `(() => document.documentElement.scrollWidth <= window.innerWidth)()`)
-  await check('mobile-header-hidden', `(() => { const b = document.querySelector('.header-actions a.btn'); return !b || getComputedStyle(b).display === 'none' })()`)
+  await check('mobile-only-one-vai', `(() => ${vaiButtons}.length === 1)()`)
   await evalJs(`document.querySelector('.burger').click()`)
   await wait(400)
-  await check('mobile-menu-signup-to-vai', `(() => { const b = [...document.querySelectorAll('.mobile-menu a')].find(a => a.textContent.trim() === 'Sign Up'); return !!b && b.href === '${VAI}' && b.target === '_blank' })()`)
+  await check('mobile-menu-signup-restored', `(() => { const b = [...document.querySelectorAll('.mobile-menu a')].find(a => a.textContent.trim() === 'Sign Up'); return !!b && b.getAttribute('href') === '/' && b.getAttribute('data-scroll') === '#register' })()`)
   const shotM = await send('Page.captureScreenshot', { format: 'png' })
   writeFileSync('.verify/vector-mobile-menu.png', Buffer.from(shotM.result.data, 'base64'))
   await evalJs(`document.querySelector('.burger').click()`)
@@ -113,7 +117,7 @@ async function main() {
   const shotHero = await send('Page.captureScreenshot', { format: 'png' })
   writeFileSync('.verify/vector-mobile-hero.png', Buffer.from(shotHero.result.data, 'base64'))
 
-  console.log('VECTORAI360 CHECKS:')
+  console.log('VECTORAI360 REVERT CHECKS:')
   for (const [k, v] of Object.entries(summary)) console.log(`  ${v}  ${k}`)
   console.log('CONSOLE ERRORS:', errors.length ? errors : 'none')
 

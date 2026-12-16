@@ -2,7 +2,6 @@ import { useEffect, useMemo, useState } from 'react'
 import Logo from './Logo.jsx'
 import useScrollSpy from '../hooks/useScrollSpy.js'
 import { nav } from '../data/content.js'
-import { VECTORAI360_URL } from '../lib/vectorai360.js'
 
 export default function Header({ route = 'home' }) {
   const [scrolled, setScrolled] = useState(false)
@@ -52,7 +51,7 @@ export default function Header({ route = 'home' }) {
         </nav>
 
         <div className="header-actions">
-          <a className="btn btn-primary btn-signup" href={VECTORAI360_URL} target="_blank" rel="noopener noreferrer">Sign Up</a>
+          <a className="btn btn-primary btn-signup" href="/" data-scroll="#register">Sign Up</a>
           <button
             className={`burger ${menuOpen ? 'open' : ''}`}
             onClick={() => setMenuOpen((v) => !v)}
@@ -70,7 +69,7 @@ export default function Header({ route = 'home' }) {
             {item.label}
           </a>
         ))}
-        <a href={VECTORAI360_URL} target="_blank" rel="noopener noreferrer" onClick={() => setMenuOpen(false)}>Sign Up</a>
+        <a href="/" data-scroll="#register" onClick={() => setMenuOpen(false)}>Sign Up</a>
       </nav>
     </header>
   )

@@ -27,10 +27,11 @@ export default function Hero() {
           </ul>
 
           <div className="hero-cta">
+            {/* The one campaign CTA kept on the site - points to VectorAI360. */}
             <a className="btn btn-primary" href={VECTORAI360_URL} target="_blank" rel="noopener noreferrer">
               Register Now <ArrowRight />
             </a>
-            <a className="btn btn-ghost" href={VECTORAI360_URL} target="_blank" rel="noopener noreferrer">How It Works</a>
+            <a className="btn btn-ghost" href="/" data-scroll="#how">How It Works</a>
           </div>
 
           <div className="hero-stats">

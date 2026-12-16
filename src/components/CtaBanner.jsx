@@ -1,5 +1,4 @@
 import { ArrowRight } from './icons.jsx'
-import { VECTORAI360_URL } from '../lib/vectorai360.js'
 
 export default function CtaBanner({ eyebrow, title, text, cta }) {
   return (
@@ -11,7 +10,7 @@ export default function CtaBanner({ eyebrow, title, text, cta }) {
             <h2>{title}</h2>
             <p>{text}</p>
           </div>
-          <a className="btn btn-light" href={VECTORAI360_URL} target="_blank" rel="noopener noreferrer">
+          <a className="btn btn-light" href="/" data-scroll="#register">
             {cta} <ArrowRight />
           </a>
         </div>

@@ -1,7 +1,6 @@
 import CtaBanner from './CtaBanner.jsx'
 import TradingVisual from './TradingVisual.jsx'
 import { Check, ArrowRight, Icon } from './icons.jsx'
-import { VECTORAI360_URL } from '../lib/vectorai360.js'
 
 const stats = [
   { num: '4M+', lbl: 'Registered users' },
@@ -104,10 +103,10 @@ export default function About() {
               confidence and full transparency.
             </p>
             <div className="about-cta">
-              <a className="btn btn-primary" href={VECTORAI360_URL} target="_blank" rel="noopener noreferrer">
+              <a className="btn btn-primary" href="/" data-scroll="#register">
                 Register Now <ArrowRight />
               </a>
-              <a className="btn btn-ghost" href={VECTORAI360_URL} target="_blank" rel="noopener noreferrer">How It Works</a>
+              <a className="btn btn-ghost" href="/" data-scroll="#how">How It Works</a>
             </div>
           </div>
 
