@@ -2,7 +2,6 @@ import RegistrationForm from './RegistrationForm.jsx'
 import Ticker from './Ticker.jsx'
 import { Check, ArrowRight } from './icons.jsx'
 import { hero } from '../data/content.js'
-import { VECTORAI360_URL } from '../lib/vectorai360.js'
 
 export default function Hero() {
   return (
@@ -27,8 +26,7 @@ export default function Hero() {
           </ul>
 
           <div className="hero-cta">
-            {/* The one campaign CTA kept on the site - points to VectorAI360. */}
-            <a className="btn btn-primary" href={VECTORAI360_URL} target="_blank" rel="noopener noreferrer">
+            <a className="btn btn-primary" href="/" data-scroll="#register">
               Register Now <ArrowRight />
             </a>
             <a className="btn btn-ghost" href="/" data-scroll="#how">How It Works</a>

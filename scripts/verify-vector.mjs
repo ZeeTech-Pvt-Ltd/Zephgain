@@ -76,10 +76,12 @@ async function main() {
   // ---------- home (desktop 1440) ----------
   await nav('/')
   await check('home-exactly-one-vai-button', `(() => ${vaiButtons}.length === 1)()`)
-  await check('the-one-is-hero-register-now', `(() => { const b = ${vaiButtons}[0]; return !!b && b.textContent.includes('Register Now') && b.classList.contains('btn-primary') && b.target === '_blank' && b.rel.includes('noopener') })()`)
+  await check('the-one-is-bottom-banner', `(() => { const b = ${vaiButtons}[0]; return !!b && b.closest('.cta-banner') && b.textContent.includes('Sign Up Now') && b.classList.contains('btn-light') && b.target === '_blank' && b.rel.includes('noopener') })()`)
   await check('home-other-buttons-internal', `(() => { const bs = [...document.querySelectorAll('a.btn')].filter(b => !${isVai}); return bs.length === 5 && bs.every(b => b.getAttribute('href').startsWith('/')) })()`)
   await check('header-signup-scrolls-to-form', `(() => { const b = [...document.querySelectorAll('.header-actions a')].find(a => a.textContent.trim() === 'Sign Up'); return !!b && b.getAttribute('href') === '/' && b.getAttribute('data-scroll') === '#register' })()`)
+  await check('hero-register-now-restored', `(() => { const b = [...document.querySelectorAll('.hero-cta a')].find(a => a.textContent.includes('Register Now')); return !!b && b.getAttribute('href') === '/' && b.getAttribute('data-scroll') === '#register' })()`)
   await check('hero-how-it-works-scrolls', `(() => { const b = [...document.querySelectorAll('.hero-cta a')].find(a => a.textContent.includes('How It Works')); return !!b && b.getAttribute('data-scroll') === '#how' })()`)
+  await check('mid-banner-stays-internal', `(() => { const bs = [...document.querySelectorAll('.cta-banner .btn')]; return bs.length === 2 && bs[0].getAttribute('href') === '/' && bs[0].getAttribute('data-scroll') === '#register' })()`)
   await check('no-horizontal-overflow', `(() => document.documentElement.scrollWidth <= window.innerWidth)()`)
   const shot = await send('Page.captureScreenshot', { format: 'png' })
   mkdirSync('.verify', { recursive: true })
