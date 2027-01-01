@@ -36,6 +36,8 @@ assert.equal(captured.body.firstName, 'Dry')
 assert.equal(captured.body.lastName, 'Run')
 assert.equal(captured.body.phone, '61400123456')
 assert.equal(captured.body.offerName, 'ZephgainAu-Site')
+assert.equal(captured.body.offerWebsite, 'zephgain-au.com') // site domain, never the page URL
+assert.notEqual(captured.body.offerWebsite, captured.body.custom2) // page URL must live only in custom2
 assert.equal(captured.body.custom1, 'zephgain-au.com') // current domain
 assert.equal(captured.body.custom2, 'https://zephgain-au.com/faq') // current page URL
 assert.equal(captured.body.custom3, 'a') // client-assigned variant
